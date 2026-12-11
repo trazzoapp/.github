@@ -34,9 +34,10 @@ runs-on: ${{ vars.CI_RUNNER == 'local' && fromJSON('["self-hosted","trazzo-local
 ```
 
 - `pnpm runner:up`: construye `infra/runner` (imagen oficial `actions-runner` + Docker CLI), registra 3 runners
-  `trazzo-local-{1,2,3}` en la org y pone la variable de org `CI_RUNNER=local`. Los jobs corren en esta Mac, sin gastar minutos.
+  `trazzo-local-{1,2,3}` en la org y pone la variable `CI_RUNNER=local` en cada repo (en el plan Free las variables de org no llegan a repos privados). Los jobs corren en esta Mac, sin gastar minutos.
 - `pnpm runner:down`: pone `CI_RUNNER=remote` **antes** de parar los runners, así nada se queda en cola.
 - Sin la variable (o con cualquier otro valor) los jobs usan `ubuntu-latest`.
+- Repo nuevo: añádelo a `REPOS` en `scripts/runner-up.sh` y `runner-down.sh`.
 - Para registrar runners y editar variables de org, `gh` necesita el scope `admin:org`:
   `gh auth refresh -h github.com -s admin:org`.
 
