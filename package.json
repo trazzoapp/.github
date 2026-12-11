@@ -29,6 +29,13 @@
     "typecheck:clients": "pnpm -C trazzo-clients typecheck",
     "typecheck:landing": "pnpm -C trazzo-landing typecheck",
     "typecheck:webapp": "pnpm -C trazzo-webapp typecheck",
-    "typecheck:packages": "pnpm -C trazzo-packages typecheck"
+    "typecheck:packages": "pnpm -C trazzo-packages typecheck",
+    "local:up": "bash ./scripts/local-up.sh",
+    "local:down": "bash ./scripts/local-down.sh",
+    "local:reset": "bash ./scripts/local-reset.sh",
+    "local:env": "bash ./scripts/local-env.sh",
+    "runner:up": "bash ./scripts/runner-up.sh",
+    "runner:down": "bash ./scripts/runner-down.sh",
+    "ci:local": "bash ./scripts/ci-local.sh"
   }
 }

@@ -2,3 +2,6 @@
 
 # Each trazzo-* folder is its own git repo
 /trazzo-*/
+
+# Remote env files saved by scripts/local-env.sh
+/.local-env-backup/
