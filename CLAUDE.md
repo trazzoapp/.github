@@ -22,6 +22,8 @@ Solo **licencia B2B**: una empresa sube su catálogo (propiedades/desarrollos, m
 | [trazzo-app](trazzo-app) | App móvil de obra | Expo / React Native; builds EAS solo desde la rama `release` (son de pago) | Fase futura |
 | [trazzo-marketplace](trazzo-marketplace) | Bolsa de trabajo pública (puerto 3004) | Next.js + react-native-web | Fase futura |
 
+Desarrollo y CI en local (Supabase, Mailpit, runner de Actions): [docs/local-stack.md](docs/local-stack.md).
+
 En la raíz: [dashboard-app](dashboard-app) (Electron + Vite para arrancar/parar los repos) y [scripts](scripts) (`link-packages.sh`/`unlink-packages.sh` para enlazar `@trazzoapp/*` locales, `dev-all.sh`, `stop-all.sh`).
 
 ### Dependencias entre repos

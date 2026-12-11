@@ -1,0 +1,20 @@
+# Three runners so a workflow's parallel jobs (lint, typecheck, test…) don't queue.
+# Started by `pnpm runner:up` (it fetches the registration token); not on its own.
+x-runner: &runner
+  build: .
+  image: trazzo-gh-runner:local
+  restart: "no"
+  volumes:
+    - /var/run/docker.sock:/var/run/docker.sock
+  extra_hosts:
+    - host.docker.internal:host-gateway
+services:
+  runner-1:
+    <<: *runner
+    environment: { GITHUB_ORG: trazzoapp, RUNNER_LABELS: trazzo-local, RUNNER_TOKEN: "${RUNNER_TOKEN:?run pnpm runner:up}", RUNNER_NAME: trazzo-local-1 }
+  runner-2:
+    <<: *runner
+    environment: { GITHUB_ORG: trazzoapp, RUNNER_LABELS: trazzo-local, RUNNER_TOKEN: "${RUNNER_TOKEN:?run pnpm runner:up}", RUNNER_NAME: trazzo-local-2 }
+  runner-3:
+    <<: *runner
+    environment: { GITHUB_ORG: trazzoapp, RUNNER_LABELS: trazzo-local, RUNNER_TOKEN: "${RUNNER_TOKEN:?run pnpm runner:up}", RUNNER_NAME: trazzo-local-3 }
