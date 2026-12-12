@@ -41,7 +41,7 @@ runs-on: ${{ vars.CI_RUNNER == 'local' && fromJSON('["self-hosted","trazzo-local
 - Para registrar runners y editar variables de org, `gh` necesita el scope `admin:org`:
   `gh auth refresh -h github.com -s admin:org`.
 
-Si apagas la Mac con `CI_RUNNER=local`, los jobs se quedan en cola: corre `pnpm runner:down` antes.
+Los runners se reinician solos (`restart: unless-stopped`) y se vuelven a registrar en cada arranque con tu token de `gh` (guardado en `infra/runner/.env`, ignorado por git). Si un runner pierde la sesión o reinicias la Mac, vuelve sin hacer nada mientras Docker Desktop esté abierto. Si cambias de cuenta o renuevas el login de `gh`, corre `pnpm runner:up` otra vez.
 
 ## Probar un workflow sin hacer push
 

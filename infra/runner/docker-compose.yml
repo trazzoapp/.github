@@ -1,20 +1,26 @@
 # Three runners so a workflow's parallel jobs (lint, typecheck, test…) don't queue.
-# Started by `pnpm runner:up` (it fetches the registration token); not on its own.
+# Started by `pnpm runner:up`, which writes GITHUB_ACCESS_TOKEN to .env (git-ignored).
+# Each runner re-registers on every start, so Docker restarts it if it drops its
+# GitHub session or the Mac reboots; `pnpm runner:down` stops them for good.
 x-runner: &runner
   build: .
   image: trazzo-gh-runner:local
-  restart: "no"
+  restart: unless-stopped
   volumes:
     - /var/run/docker.sock:/var/run/docker.sock
   extra_hosts:
     - host.docker.internal:host-gateway
+x-env: &env
+  GITHUB_ORG: trazzoapp
+  RUNNER_LABELS: trazzo-local
+  GITHUB_ACCESS_TOKEN: ${GITHUB_ACCESS_TOKEN:?run pnpm runner:up}
 services:
   runner-1:
     <<: *runner
-    environment: { GITHUB_ORG: trazzoapp, RUNNER_LABELS: trazzo-local, RUNNER_TOKEN: "${RUNNER_TOKEN:?run pnpm runner:up}", RUNNER_NAME: trazzo-local-1 }
+    environment: { <<: *env, RUNNER_NAME: trazzo-local-1 }
   runner-2:
     <<: *runner
-    environment: { GITHUB_ORG: trazzoapp, RUNNER_LABELS: trazzo-local, RUNNER_TOKEN: "${RUNNER_TOKEN:?run pnpm runner:up}", RUNNER_NAME: trazzo-local-2 }
+    environment: { <<: *env, RUNNER_NAME: trazzo-local-2 }
   runner-3:
     <<: *runner
-    environment: { GITHUB_ORG: trazzoapp, RUNNER_LABELS: trazzo-local, RUNNER_TOKEN: "${RUNNER_TOKEN:?run pnpm runner:up}", RUNNER_NAME: trazzo-local-3 }
+    environment: { <<: *env, RUNNER_NAME: trazzo-local-3 }
