@@ -70,6 +70,90 @@
         "--webpack"
       ],
       "port": 3002
+    },
+    {
+      "name": "trazzo-webapp-projects-dev",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        "trazzo-webapp-projects",
+        "exec",
+        "next",
+        "dev",
+        "-p",
+        "3022"
+      ],
+      "port": 3022
+    },
+    {
+      "name": "trazzo-webapp-reboot",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        "trazzo-webapp-reboot",
+        "exec",
+        "next",
+        "dev",
+        "-p",
+        "3022"
+      ],
+      "port": 3022
+    },
+    {
+      "name": "trazzo-webapp-redesign",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        "trazzo-webapp-redesign",
+        "exec",
+        "next",
+        "dev",
+        "-p",
+        "3032"
+      ],
+      "port": 3032
+    },
+    {
+      "name": "trazzo-webapp-alt",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        "trazzo-webapp",
+        "exec",
+        "next",
+        "dev",
+        "-p",
+        "3012"
+      ],
+      "port": 3012
+    },
+    {
+      "name": "webapp-seo-loading",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        ".worktrees/webapp-seo-loading",
+        "exec",
+        "next",
+        "dev",
+        "-p",
+        "3022"
+      ],
+      "port": 3022
+    },
+    {
+      "name": "webapp-seo-loading-prod",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        ".worktrees/webapp-seo-loading",
+        "exec",
+        "next",
+        "start",
+        "-p",
+        "3023"
+      ],
+      "port": 3023
     }
   ]
 }
