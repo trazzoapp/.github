@@ -20,6 +20,9 @@ Esta fase documenta el **negocio**. El lado visual y el técnico de detalle vend
 ## Producto
 - [Mapa de piezas](producto/README.md): [API](producto/api.md) · [Panel](producto/webapp.md) · [Sitio de clientes](producto/sitio-clientes.md) · [Landing y CMS](producto/landing-y-cms.md) · [Otras piezas](producto/otras-piezas.md)
 
+## Operación
+- [Notas de pase a producción](operacion/pase-a-produccion.md)
+
 ## Decisiones
 - [Registro de decisiones](decisiones/registro-de-decisiones.md)
 - [Preguntas abiertas](decisiones/preguntas-abiertas.md)
