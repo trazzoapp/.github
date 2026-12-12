@@ -1,0 +1,2 @@
+# Holds the gh token the runners use to re-register (written by runner-up.sh)
+.env
