@@ -12,7 +12,9 @@ REGISTRATION_TOKEN="$(curl -fsS -X POST \
   -H "Accept: application/vnd.github+json" \
   "https://api.github.com/orgs/$ORG/actions/runners/registration-token" | jq -r .token)"
 cd /home/runner
-rm -f .runner .credentials .credentials_rsaparams
+# The runner rewrites .runner as .runner_migrated after it updates itself; drop
+# both forms or config.sh refuses with "already configured" after a restart.
+rm -f .runner .runner_migrated .credentials .credentials_migrated .credentials_rsaparams
 ./config.sh --unattended --replace \
   --url "https://github.com/$ORG" \
   --token "$REGISTRATION_TOKEN" \
